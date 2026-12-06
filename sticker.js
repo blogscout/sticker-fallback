@@ -72,15 +72,15 @@
     for (var i = 0; i < 4; i++) out += abc[buf[i] % abc.length];
     return new Date(T0).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z-' + out;
   })();
+  var STEP_API = 'https://hecylomubsqrfyqoaryb.supabase.co/functions/v1/sticker-queue'; // outage 06.12.2026: steps counted in Supabase (sticker_steps)
   function beacon(payload) {
-    return; // outage fallback: no step counting
     if (ME) return; // M27 A: own device, never counted
     payload.v = VISIT; payload.t = Date.now() - T0;
     if (TEST) payload.test = true;
     if (DEV) { (window.__steps = window.__steps || []).push(payload); console.debug('[step]', payload); return; }
     var s = JSON.stringify(payload);
-    try { if (navigator.sendBeacon && navigator.sendBeacon('/api/step', s)) return; } catch (e) { /* fall through */ }
-    try { fetch('/api/step', { method: 'POST', body: s, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(function () {}); } catch (e) { /* ignore */ }
+    try { if (navigator.sendBeacon && navigator.sendBeacon(STEP_API, s)) return; } catch (e) { /* fall through */ }
+    try { fetch(STEP_API, { method: 'POST', body: s, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(function () {}); } catch (e) { /* ignore */ }
   }
   // Time per screen: one event whenever a screen opens, '_away' when the page is hidden (another app, tab closed), the screen again on return
   var lastScreen = '';
