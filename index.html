@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- OUTAGE FALLBACK (06.12.2026, E61 A): static copy on GitHub Pages (repo blogscout/sticker-fallback, source Code/hosting/sticker-fallback);
+     sign-ups are buffered in Supabase (sticker-queue), no step counting. The original stays in Code/hosting/site/get. -->
+<!-- Sticker page get.blogscout.app (concept ReiseApp/06-Marketing/Konzept-Landing-Hook-Sticker.md, texts approved by Moritz 20.11.2026).
+     Privacy: nothing external, no cookies, no browser storage; only the BlogScout webhook and the own step counter are contacted. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://hecylomubsqrfyqoaryb.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="google" content="notranslate"><!-- E650 A (B.0.69 K2, BL-008): no translation bar in the browser -->
+<meta name="theme-color" content="#3B2A1F">
+<title>BlogScout · Hostels that fit you</title>
+<meta name="description" content="I got tired of picking the wrong hostel, so I built BlogScout: it reads the travel blogs and finds hostels that fit you. Free test version.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="sticker.css?v=13">
+</head>
+<body>
+<div id="testbadge" class="testbadge" hidden>Test mode</div>
+<!-- Moritz 27.11.2026: the sign-up can take a few seconds on slow internet; this layer shows it and blocks double taps -->
+<div id="sending" class="sending" role="status" aria-live="polite" hidden><div class="sending-box"><span class="spin" aria-hidden="true"></span><p>Sending your email…</p></div></div>
+
+<main id="app">
+
+  <!-- 1 Start (Sticker-Seite-Neukonzepte-2026-11-26.md, Runde 11/12; Variante D, E611 D, Moritz 28.11.2026): polaroid, three notes, two ways, no email field -->
+  <section class="screen" id="s1" data-screen="s1" hidden>
+    <div class="col">
+      <div class="logo"><span class="mark"><img src="logo.png" alt="" width="28" height="28"></span><span class="wordmark"><b>Blog</b><i>Scout</i></span></div>
+      <p class="found" id="found">You found my sticker 👀</p>
+      <!-- E592 D (Moritz 27.11.2026): a friend sent the hostel-type duel; their type comes in the link (?vs=), never a name or address -->
+      <p class="duel" id="duel" hidden></p>
+      <figure class="polaroid"><img src="sticker1.jpg" alt="The BlogScout sticker" width="180" height="180"><figcaption>I got tired of<br>picking the wrong<br>hostel. – Moritz</figcaption></figure>
+      <h1 class="built">So I built this.</h1>
+      <ol class="notes">
+        <li><b>You tell the app how you travel</b><small>quiet? party? budget?</small></li>
+        <li><b>It reads the travel blogs for you</b><small>so you don’t have to</small></li>
+        <li><b>You get hostels that fit <em>you</em></b></li>
+      </ol>
+      <p class="small reach">🌎 100+ cities, most in Latin America</p><!-- E922 A (Moritz 03.12.2026) -->
+      <div class="ways">
+        <button type="button" class="btn accent" id="start">Test my type now →</button>
+        <button type="button" class="btn outline" id="skip">Get direct access<small>runs in your browser · no download</small></button>
+        <p class="fine">We record page steps and how long each screen stays open, with a random visit number that is new on every visit: no cookies, no IP addresses, no tracking services, never linked to your email. <a href="https://blogscout.app/#privacy">Privacy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 Question 1 -->
+  <section class="screen" id="q1" data-screen="q1" hidden>
+    <div class="col">
+      <div class="topbar"><button type="button" class="link back">‹ Back</button><div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
+      <div class="logo"><span class="mark plain"><img src="logo.png" alt="" width="28" height="28"></span><span class="wordmark"><b>Blog</b><i>Scout</i></span></div>
+      <h2 class="title">10 pm in a hostel. Where are you?</h2>
+      <div class="taprow"><p class="sub">Tap one.</p><button type="button" class="link help">Help / What’s this?</button></div>
+      <div class="opts" data-q="q_night">
+        <button type="button" class="opt" data-v="bar"><span class="emo" aria-hidden="true">🍻</span><span><b>At the bar</b><small>Meeting everyone</small></span></button>
+        <button type="button" class="opt" data-v="street"><span class="emo" aria-hidden="true">🌮</span><span><b>Out on the street</b><small>Food stalls and a walk</small></span></button>
+        <button type="button" class="opt" data-v="bunk"><span class="emo" aria-hidden="true">📖</span><span><b>In my bunk</b><small>Earplugs in, lights out</small></span></button>
+      </div>
+      <p class="center skipnote"><span class="small">✉️ 3 quick taps, then your email goes out, with your hostel type.</span><br><button type="button" class="link skiptype">Skip my type, just send the email</button></p>
+    </div>
+  </section>
+
+  <!-- 3 Question 2 -->
+  <section class="screen" id="q2" data-screen="q2" hidden>
+    <div class="col">
+      <div class="topbar"><button type="button" class="link back">‹ Back</button><div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      <div class="logo"><span class="mark plain"><img src="logo.png" alt="" width="28" height="28"></span><span class="wordmark"><b>Blog</b><i>Scout</i></span></div>
+      <h2 class="title">In the dorm, you…</h2>
+      <div class="taprow"><p class="sub">Tap one.</p><button type="button" class="link help">Help / What’s this?</button></div>
+      <div class="opts" data-q="q_people">
+        <button type="button" class="opt" data-v="meet"><span class="emo" aria-hidden="true">👋</span><span><b>Know every name by breakfast</b><small>Here to meet people</small></span></button>
+        <button type="button" class="opt" data-v="mid"><span class="emo" aria-hidden="true">🎧</span><span><b>Say hi, then headphones</b><small>Friendly, but I like my space</small></span></button>
+        <button type="button" class="opt" data-v="sleep"><span class="emo" aria-hidden="true">🚪</span><span><b>Do not disturb</b><small>Just here to sleep</small></span></button>
+      </div>
+      <p class="center skipnote"><span class="small">✉️ 3 quick taps, then your email goes out, with your hostel type.</span><br><button type="button" class="link skiptype">Skip my type, just send the email</button></p>
+    </div>
+  </section>
+
+  <!-- 4 Question 3 -->
+  <section class="screen" id="q3" data-screen="q3" hidden>
+    <div class="col">
+      <div class="topbar"><button type="button" class="link back">‹ Back</button><div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+      <div class="logo"><span class="mark plain"><img src="logo.png" alt="" width="28" height="28"></span><span class="wordmark"><b>Blog</b><i>Scout</i></span></div>
+      <h2 class="title">Your bed budget?</h2>
+      <div class="taprow"><p class="sub">Tap one.</p><button type="button" class="link help">Help / What’s this?</button></div>
+      <div class="opts" data-q="q_budget">
+        <button type="button" class="opt" data-v="cheap"><span class="emo" aria-hidden="true">💰</span><span><b>Cheapest bed wins</b><small>Every cent counts</small></span></button>
+        <button type="button" class="opt" data-v="fair"><span class="emo" aria-hidden="true">⚖️</span><span><b>Fair price, decent bed</b><small>The middle way</small></span></button>
+        <button type="button" class="opt" data-v="comfort"><span class="emo" aria-hidden="true">💸</span><span><b>I don't mind paying more</b><small>If the place is right</small></span></button>
+      </div>
+      <p class="center skipnote"><span class="small">✉️ 3 quick taps, then your email goes out, with your hostel type.</span><br><button type="button" class="link skiptype">Skip my type, just send the email</button></p>
+    </div>
+  </section>
+
+  <!-- 5 Email (Variante D, E611 D, Moritz 28.11.2026): the email comes after the game; every skip button lands here too -->
+  <section class="screen" id="mail" data-screen="mail" hidden>
+    <div class="col">
+      <div class="topbar"><button type="button" class="link back">‹ Back</button><div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <div class="logo"><span class="mark plain"><img src="logo.png" alt="" width="28" height="28"></span><span class="wordmark"><b>Blog</b><i>Scout</i></span></div>
+      <h2 class="title" id="m-title">Where should we send it?</h2>
+      <p class="sub" id="m-sub">Your hostel type and your access to the BlogScout app come by email.</p>
+      <form id="signup" novalidate>
+        <label class="vh" for="email">Your email</label>
+        <input type="email" id="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="email-err">
+        <p class="err" id="email-err" role="alert" hidden></p>
+        <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="btn accent" id="send">Send me the email →</button>
+        <p class="fine">Free. Your email (and your answers, if you play) is stored to send you one email now and one when the public beta opens. <a href="https://blogscout.app/#privacy">Privacy</a></p><!-- E923 A (Moritz 03.12.2026) -->
+      </form>
+    </div>
+  </section>
+
+  <!-- End (Runde 11/12): hostel type (if played) + check your inbox + challenge; replaces 5 result, 6 survey, 6b confirm -->
+  <section class="screen" id="done" data-screen="done" hidden>
+    <div class="col">
+      <div class="logo"><span class="mark"><img src="logo.png" alt="" width="28" height="28"></span><span class="wordmark"><b>Blog</b><i>Scout</i></span></div>
+      <div class="typebox" id="d-type">
+        <p class="eyebrow">Your hostel type</p>
+        <h2 class="typename" data-fill="type"></h2>
+        <p class="typesub" data-fill="typesub"></p>
+        <p class="duelres" id="duel-res" hidden></p>
+      </div>
+      <h2 class="title inbox" id="d-inbox"><span aria-hidden="true">📬</span> Check your inbox.</h2>
+      <ol class="steps" id="d-steps">
+        <li>Open the email from <b>Moritz from BlogScout</b> (sent to <span data-fill="email"></span>).</li>
+        <li id="d-step-app">Tap <b>“Confirm &amp; open the app”</b>. The BlogScout app opens right away.</li>
+        <li id="d-step-held" hidden>Tap <b>“Confirm my email”</b>. We’ll write to you as soon as your access is ready.</li>
+      </ol>
+      <p class="small center" id="d-slow">Your email may take a little longer than usual.</p><!-- outage fallback 06.12.2026 -->
+      <!-- Spam hold (27.11.2026): the address waits for Moritz' check; neutral text, never "spam" -->
+      <h2 class="title inbox" id="d-held" hidden><span aria-hidden="true">📬</span> We'll send your email shortly.</h2>
+      <p class="steps" id="d-held-text" style="padding-left:0" hidden>It comes from <b>Moritz from BlogScout</b> to <span data-fill="email"></span>.</p>
+      <p class="small center links"><span id="d-resend-wrap">Nothing there? Check spam · <button type="button" class="link" id="resend">Send again</button> · </span><button type="button" class="link" id="wrong">Wrong address?</button></p>
+      <!-- E577 A, E592 D (Moritz 27.11.2026): one share button, the hostel-type duel; the link carries the type -->
+      <div class="challenge">
+        <h3>Hostel-type duel <span aria-hidden="true">⚔️</span></h3>
+        <p id="chal-text">Send this to a friend. Same hostel type as you?</p>
+        <button type="button" class="btn accent challenge-btn" id="chal-btn">Challenge a friend →</button>
+        <p class="copied" role="status" hidden></p>
+      </div>
+      <p class="center" id="d-play" hidden><button type="button" class="link big" id="playnow">While you wait: find your hostel type →</button></p>
+    </div>
+  </section>
+
+  <!-- 7 Top 3 -->
+  <section class="screen" id="s7" data-screen="s7" hidden>
+    <div class="col">
+      <div class="logo"><span class="mark"><img src="logo.png" alt="" width="28" height="28"></span><span class="wordmark"><b>Blog</b><i>Scout</i></span></div>
+      <div id="t-loading" class="center pad" role="status"><span class="spin" aria-hidden="true"></span><p class="small">Confirming your email…</p></div>
+      <!-- E576 A (Moritz 27.11.2026): confirming opens the app -->
+      <div id="t-app" hidden>
+        <h2 class="title big">Email confirmed ✓</h2>
+        <p class="sub lg">Opening the BlogScout app…</p>
+        <a class="btn accent" id="t-app-link" href="#">Open the app →</a>
+      </div>
+      <div id="t-held" hidden>
+        <h2 class="title big">Email confirmed ✓</h2>
+        <p class="sub lg">You’re on the waiting list. We’ll write to you as soon as your access is ready.</p>
+      </div>
+      <div id="t-error" class="errbox" hidden>
+        <p id="t-error-msg"></p>
+        <button type="button" class="btn accent" id="t-retry" hidden>Try again</button>
+        <button type="button" class="btn accent" id="t-restart">Find my hostel type · 3 taps →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- E779 B / E780 / E781 draft (Moritz 01.12.2026): "Help / What’s this?" on every question opens a sheet with a short explanation.
+       On this page without the slider: the page's answers go to the app as three words (&style=), a slider value needs a change in n8n first. -->
+  <div class="sheet-bg" id="help-bg" hidden></div>
+  <section class="sheet" id="help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+    <h2 class="title" id="help-title">What does this mean?</h2>
+    <p class="sub" id="help-text"></p>
+    <button type="button" class="btn accent" id="help-ok">Got it</button>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <a href="https://blogscout.app/#impressum">Legal notice / Impressum</a> · <a href="https://blogscout.app/#privacy">Privacy</a>
+</footer>
+
+<script src="sticker.js?v=18"></script>
+</body>
+</html>
